@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrintPro - Upload Documents</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.min.js">
+    </script>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-print"></i>
+                <span>PrintPro</span>
+            </div>
+            <p class="header-subtitle">Fast, reliable document printing</p>
+            <a href="admin.html" class="admin-link" title="Admin Dashboard">
+                <i class="fa-solid fa-lock"></i> Admin
+            </a>
+        </header>
+
+        <!-- Upload Card -->
+        <div class="glass-card upload-card">
+            <div class="card-header">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                <h2>Upload Your Documents</h2>
+                <p>Drop your files below or click to browse</p>
+            </div>
+
+            <form id="uploadForm" novalidate>
+                <!-- Name Input -->
+                <div class="form-group">
+                    <label for="customerName">
+                        <i class="fa-solid fa-user"></i> Your Name <span class="required">*</span>
+                    </label>
+                    <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Enter your full name"
+                    required
+                    autocomplete="name"
+                    maxlength="100"
+                    >
+                    <span class="error-msg" id="nameError"></span>
+                </div>
+
+                <!-- WhatsApp Input -->
+                <div class="form-group">
+                    <label for="whatsappNumber">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Number
+                        <span class="optional">(optional)</span>
+                    </label>
+                    <input
+                    type="tel"
+                    id="whatsappNumber"
+                    placeholder="+1 234 567 8900"
+                    autocomplete="tel"
+                    maxlength="20"
+                    >
+                    <span class="error-msg" id="whatsappError"></span>
+                </div>
+
+                <!-- Drop Zone -->
+                <div class="drop-zone" id="dropZone">
+                    <div class="drop-zone-content">
+                        <i class="fa-solid fa-file-arrow-up drop-icon"></i>
+                        <h3>Drag & Drop Files Here</h3>
+                        <p>or click to browse</p>
+                        <span class="supported-formats">
+                            PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT, JPG, PNG, WEBP
+                        </span>
+                        <span class="max-size">Max 50MB per file</span>
+                    </div>
+                    <input
+                    type="file"
+                    id="fileInput"
+                    multiple
+                    accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.jpg,.jpeg,.png,.webp"
+                    hidden
+                    >
+                </div>
+
+                <!-- File List -->
+                <div class="file-list" id="fileList"></div>
+
+                <!-- Upload Progress -->
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-header">
+                        <span class="progress-label">Uploading...</span>
+                        <span class="progress-percent" id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-status" id="progressStatus">Preparing files...</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-upload" id="submitBtn" disabled>
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Upload Files</span>
+                    <span class="btn-spinner" id="btnSpinner" style="display: none;">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                    </span>
+                </button>
+            </form>
+        </div>
+
+        <!-- Info Cards -->
+        <div class="info-cards">
+            <div class="glass-card info-card">
+                <i class="fa-solid fa-clock"></i>
+                <h4>12-Hour Availability</h4>
+                <p>Your documents remain available for 12 hours after upload.</p>
+            </div>
+            <div class="glass-card info-card">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h4>Secure Storage</h4>
+                <p>Files are securely stored and automatically deleted after expiry.</p>
+            </div>
+            <div class="glass-card info-card">
+                <i class="fa-solid fa-print"></i>
+                <h4>Quick Printing</h4>
+                <p>Our team processes your print jobs promptly.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/upload.js"></script>
+</body>
+</html>
